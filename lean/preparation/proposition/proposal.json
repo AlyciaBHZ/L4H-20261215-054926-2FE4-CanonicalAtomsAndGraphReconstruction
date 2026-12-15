@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Theorem1.3. Fix r≥4 and let Gbe a minimally Kr-weakly saturated graph on n≥r−1\nvertices. Then A(G) is independent of the choices made throughout the decomposition.\nThe family A(G) consists of n−r+2 atoms, each occurring exactly once in every decom-\nposition, and every vertex v∈V(G) belongs to exactly degG(v)−r+ 3 atoms. Moreover,\nthe map G→A(G) is injective.",
+      "id": "canonical-atoms",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ r n : ℕ, 4 ≤ r → r-1 ≤ n → ∀ G : SimpleGraph (Fin n), minimalSat r G →\n    ∃ L : Multiset (Finset (Fin n)), Leaves r G Finset.univ L ∧\n      (∀ M, Leaves r G Finset.univ M → M = L) ∧\n      L.Nodup ∧ L.card + r = n + 2 ∧\n      (∀ v : Fin n, (L.filter (v ∈ ·)).card + r = (G.neighborSet v).ncard + 3) ∧\n      ∀ H : SimpleGraph (Fin n), minimalSat r H →\n        ∀ M, Leaves r H Finset.univ M → M.toFinset = L.toFinset → H = G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-e5d5f645454389166e0b95df76cbe668ff0e2e00",
+  "reading": {
+    "en": {
+      "contribution": "The theorem gives canonical leaf sets, their incidence counts and injectivity.",
+      "credit": "Dubin and Peled establish the counts and reconstruction in Section 3 and independence in Section 4.",
+      "motivation": "The atom family records enough information to reconstruct the graph despite choices of separators and loss of the tree structure.",
+      "statement": "A decomposition exists. Every decomposition gives the same $n-r+2$ distinct atoms, each once. Each vertex $v$ lies in $\\deg_G(v)-r+3$ atoms. Their family uniquely determines $G$ for fixed $r$ on the given vertex set.",
+      "title": "Canonical atoms and reconstruction of minimally weakly saturated graphs"
+    },
+    "zh": {
+      "contribution": "定理确定了规范的叶顶点集族、各顶点的出现次数以及重构的唯一性。",
+      "credit": "Dubin 和 Peled 在第三节证明计数与重构，在第四节证明选择无关性。",
+      "motivation": "即使忘掉分解树的结构，仅凭原子族也能重建原图。",
+      "statement": "分解存在，且所有分解均给出相同的 $n-r+2$ 个不同原子，每个恰好出现一次。每个顶点 $v$ 属于 $\\deg_G(v)-r+3$ 个原子。固定 $r$ 和顶点集后，原子族唯一确定 $G$。",
+      "title": "极小弱饱和图的规范原子族与图重构"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-054926-2FE4-CanonicalAtomsAndGraphReconstruction",
+  "review_scope": {
+    "boundary_cases": "At n equal to r minus one the complete graph gives a single leaf.",
+    "correspondence": {
+      "conclusion": "A decomposition exists. Every decomposition gives the same $n-r+2$ distinct atoms, each once. Each vertex $v$ lies in $\\deg_G(v)-r+3$ atoms. Their family uniquely determines $G$ for fixed $r$ on the given vertex set.",
+      "correspondence": "Each split restricts adjacency to its current vertices and allocates complementary missing edges. Multiset addition retains multiplicities until Nodup is proved. The reconstruction test compares the underlying sets. Moving subtractions across equalities avoids truncation.",
+      "definitions": "Fix $r\\ge4$ and a simple graph $G$ on $n\\ge r-1$ vertices. Call a graph minimal here if it has $(r-2)n-\\binom{r-1}2$ edges and can be completed by adding one edge at a time, each completing a new $K_r$. Assume $G$ is minimal. Recursively split along separators of size $r-2$ into two proper sides intersecting exactly there with no cross edges outside the separator. Partition the missing separator edges between the induced sides so both augmented graphs remain minimal. Stop at $r-1$ vertices and call each leaf vertex set an atom.",
+      "hypotheses": "The graph has minimum edge count and a completion sequence, with the singleton leaf case allowed.",
+      "reviewer": "site-review-ava9oweQajMTniKCn0gw8_Raw9rAmHqqreV6kMW3cVE",
+      "scope": "p. 3, Theorem 1.3",
+      "source_statement": "Theorem1.3. Fix r≥4 and let Gbe a minimally Kr-weakly saturated graph on n≥r−1\nvertices. Then A(G) is independent of the choices made throughout the decomposition.\nThe family A(G) consists of n−r+2 atoms, each occurring exactly once in every decom-\nposition, and every vertex v∈V(G) belongs to exactly degG(v)−r+ 3 atoms. Moreover,\nthe map G→A(G) is injective."
+    },
+    "dependencies": "SimpleGraph, finite sets, multisets and the inductive decomposition relation.",
+    "domains": "Finite simple graphs and unordered edges.",
+    "nonvacuity": "Two complete graphs of order r minus one sharing r minus two vertices give a split with two leaves.",
+    "preparer": "site-publication-e5d5f645454389166e0b95df76cbe668ff0e2e00",
+    "reviewer": "site-review-ava9oweQajMTniKCn0gw8_Raw9rAmHqqreV6kMW3cVE",
+    "source_sha256": "0e206fcf8ef238d40c3d4714985ed841d162e8e7eb41ef1ae27b2093e772b1d3",
+    "target_digest": "278268e87bdb5b2a2b0bc0c163626a760bfa79b5f0f55cdb225d8738da15de70"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oren Dubin",
+      "Yuval Peled"
+    ],
+    "locator": "p. 3, Theorem 1.3",
+    "path": "README.md",
+    "prior_credit": "Dubin and Peled establish the counts and reconstruction in Section 3 and independence in Section 4.",
+    "revision": "e5d5f645454389166e0b95df76cbe668ff0e2e00",
+    "sha256": "0e206fcf8ef238d40c3d4714985ed841d162e8e7eb41ef1ae27b2093e772b1d3"
+  },
+  "source_digest": "0e206fcf8ef238d40c3d4714985ed841d162e8e7eb41ef1ae27b2093e772b1d3",
+  "sources": {
+    "README.md": {
+      "sha256": "0e206fcf8ef238d40c3d4714985ed841d162e8e7eb41ef1ae27b2093e772b1d3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef fills {V : Type} (r : ℕ) (G H : SimpleGraph V) : Prop :=\n  ∃ x y, x ≠ y ∧ ¬ G.Adj x y ∧\n    (∀ u v, H.Adj u v ↔ G.Adj u v ∨ (u = x ∧ v = y) ∨ (u = y ∧ v = x)) ∧\n    ∃ S : Finset V, S.card = r ∧ x ∈ S ∧ y ∈ S ∧\n      ∀ u ∈ S, ∀ v ∈ S, u ≠ v → H.Adj u v\n\ndef minimalSat {V : Type} [Fintype V] (r : ℕ) (G : SimpleGraph V) : Prop :=\n  Relation.ReflTransGen (fills r) G ⊤ ∧\n    G.edgeSet.ncard = (r-2)*Fintype.card V - Nat.choose (r-1) 2\n\ndef missing {n : ℕ} (G : SimpleGraph (Fin n)) (S : Finset (Fin n)) :\n    Set (Sym2 (Fin n)) :=\n  {e | ∃ x ∈ S, ∃ y ∈ S, x ≠ y ∧ ¬ G.Adj x y ∧ e = s(x,y)}\n\ndef attachEdges {n : ℕ} (G : SimpleGraph (Fin n)) (F : Set (Sym2 (Fin n))) :\n    SimpleGraph (Fin n) where\n  Adj x y := x ≠ y ∧ (G.Adj x y ∨ s(x,y) ∈ F)\n  symm := by\n    constructor\n    intro x y h\n    rw [Sym2.eq_swap]\n    exact ⟨h.1.symm, h.2.imp_left (fun hxy => hxy.symm)⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\ndef minimalOn {n : ℕ} (r : ℕ) (G : SimpleGraph (Fin n)) (W : Finset (Fin n)) :=\n  minimalSat r (G.induce (W : Set (Fin n)))\n\ninductive Leaves {n : ℕ} (r : ℕ) :\n    SimpleGraph (Fin n) → Finset (Fin n) → Multiset (Finset (Fin n)) → Prop where\n  | leaf {G W} (size : W.card = r-1) (good : minimalOn r G W) : Leaves r G W {W}\n  | split {G : SimpleGraph (Fin n)} {W U V S : Finset (Fin n)}\n      {F : Set (Sym2 (Fin n))} {L M : Multiset (Finset (Fin n))}\n      (good : minimalOn r G W) (sep : S.card = r-2)\n      (cover : U ∪ V = W) (meet : U ∩ V = S)\n      (left : (U \\ S).Nonempty) (right : (V \\ S).Nonempty)\n      (apart : ∀ u ∈ U \\ S, ∀ v ∈ V \\ S, ¬ G.Adj u v)\n      (edges : F ⊆ missing G S)\n      (first : Leaves r (attachEdges G F) U L)\n      (second : Leaves r (attachEdges G (missing G S \\ F)) V M) :\n      Leaves r G W (L + M)\n\ndef wishpool_target_prop : Prop :=\n  ∀ r n : ℕ, 4 ≤ r → r-1 ≤ n → ∀ G : SimpleGraph (Fin n), minimalSat r G →\n    ∃ L : Multiset (Finset (Fin n)), Leaves r G Finset.univ L ∧\n      (∀ M, Leaves r G Finset.univ M → M = L) ∧\n      L.Nodup ∧ L.card + r = n + 2 ∧\n      (∀ v : Fin n, (L.filter (v ∈ ·)).card + r = (G.neighborSet v).ncard + 3) ∧\n      ∀ H : SimpleGraph (Fin n), minimalSat r H →\n        ∀ M, Leaves r H Finset.univ M → M.toFinset = L.toFinset → H = G",
+    "state": "preparing",
+    "target_digest": "278268e87bdb5b2a2b0bc0c163626a760bfa79b5f0f55cdb225d8738da15de70"
+  },
+  "target_id": "proposition"
+}
