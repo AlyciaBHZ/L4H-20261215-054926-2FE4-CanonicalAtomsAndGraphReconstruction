@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-054926-2FE4-CanonicalAtomsAndGraphReconstruction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "278268e87bdb5b2a2b0bc0c163626a760bfa79b5f0f55cdb225d8738da15de70",
+      "source": {
+        "revision": "e5d5f645454389166e0b95df76cbe668ff0e2e00",
+        "path": "README.md",
+        "sha256": "0e206fcf8ef238d40c3d4714985ed841d162e8e7eb41ef1ae27b2093e772b1d3",
+        "authors": [
+          "Oren Dubin",
+          "Yuval Peled"
+        ],
+        "locator": "p. 3, Theorem 1.3",
+        "prior_credit": "Dubin and Peled establish the counts and reconstruction in Section 3 and independence in Section 4."
+      },
+      "reading": {
+        "en": {
+          "statement": "A decomposition exists. Every decomposition gives the same $n-r+2$ distinct atoms, each once. Each vertex $v$ lies in $\\deg_G(v)-r+3$ atoms. Their family uniquely determines $G$ for fixed $r$ on the given vertex set.",
+          "title": "Canonical atoms and reconstruction of minimally weakly saturated graphs",
+          "value": "The atom family records enough information to reconstruct the graph despite choices of separators and loss of the tree structure."
+        },
+        "zh": {
+          "statement": "分解存在，且所有分解均给出相同的 $n-r+2$ 个不同原子，每个恰好出现一次。每个顶点 $v$ 属于 $\\deg_G(v)-r+3$ 个原子。固定 $r$ 和顶点集后，原子族唯一确定 $G$。",
+          "title": "极小弱饱和图的规范原子族与图重构",
+          "value": "即使忘掉分解树的结构，仅凭原子族也能重建原图。"
+        }
+      }
+    }
+  }
 }
